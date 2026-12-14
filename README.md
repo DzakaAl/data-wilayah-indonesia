@@ -38,7 +38,7 @@ Kode pos yang tidak ditemukan tidak ditebak. Hasilnya juga dibandingkan dengan [
 ## Keterbatasan
 
 - 509 entri BPS tidak punya kode Kemendagri, umumnya desa persiapan dan unit transmigrasi.
-- Sebagian besar desa tanpa kode pos ada di Papua dan Nusa Tenggara Timur.
+- Desa tanpa kode pos paling banyak ada di wilayah Papua dan Nusa Tenggara Timur.
 - Nama mengikuti ejaan BPS.
 
 ## Memperbarui data
