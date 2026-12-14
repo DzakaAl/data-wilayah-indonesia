@@ -11,11 +11,11 @@ Data disusun dari situs BPS dan Pos Indonesia, diambil pada 14 Desember 2026. Re
 | `provinsi` | 38 | kode_bps, kode_kemendagri, nama |
 | `kabupaten` | 514 | kode_bps, kode_kemendagri, provinsi_bps, nama |
 | `kecamatan` | 7.286 | kode_bps, kode_kemendagri, kabupaten_bps, nama |
-| `desa` | 84.290 | kode_bps, kode_kemendagri, kecamatan_bps, nama, kode_pos |
-| `desa_tanpa_kode_pos` | 969 | desa yang tidak ditemukan di Pos Indonesia |
-| `desa_cocok_mirip` | 1.186 | desa yang dicocokkan tidak persis, perlu diperiksa |
+| `desa` | 83.781 | kode_bps, kode_kemendagri, kecamatan_bps, nama, kode_pos, cara_cocok |
+| `desa_perkiraan` | 9 | desa yang kode posnya perkiraan, perlu dikonfirmasi |
+| `entri_tanpa_kode_kemendagri` | 509 | entri BPS yang belum berkode Kemendagri, tidak dimasukkan ke `desa` |
 
-Simpan semua kode sebagai teks, bukan angka.
+Tidak ada nilai kosong di file utama. Simpan semua kode sebagai teks, bukan angka.
 
 ## Sumber
 
@@ -26,19 +26,24 @@ Simpan semua kode sebagai teks, bukan angka.
 
 Kedua sumber tidak punya kode yang sama, jadi desa dipasangkan lewat nama kabupaten, kecamatan, dan desa.
 
-| Hasil | Desa |
-|---|---|
-| Nama desa sama di kecamatan yang sama | 82.135 |
-| Ejaan mirip di kecamatan yang sama | 820 |
-| Kecamatan tidak dikenali, nama desa hanya ada satu di kabupaten itu | 366 |
-| Tidak ditemukan, kode pos dikosongkan | 969 |
+Cara pencocokan tiap desa dicatat di kolom `cara_cocok`:
 
-Kode pos yang tidak ditemukan tidak ditebak. Hasilnya juga dibandingkan dengan [laravel-indonesian-territory](https://github.com/caturseptian/laravel-indonesian-territory), yang juga memakai data Pos Indonesia: 72.273 dari 72.286 desa yang bisa dibandingkan punya kode pos sama.
+| `cara_cocok` | Arti | Desa |
+|---|---|---|
+| persis | Nama desa sama di kecamatan yang sama | 82.160 |
+| mirip | Ejaan mirip di kecamatan yang sama | 822 |
+| satu kode pos sekecamatan | Nama desa tidak ditemukan, tetapi kecamatannya hanya punya satu kode pos | 392 |
+| beda kecamatan | Kecamatan tidak dikenali, nama desa hanya ada satu di kabupaten itu | 366 |
+| beda ejaan | Dipasangkan manual, misalnya "Sungai Alam" dan "Sei Alam" | 32 |
+| perkiraan | Tidak ditemukan, memakai kode pos dari kecamatan yang sama | 9 |
+
+Hasilnya juga dibandingkan dengan [laravel-indonesian-territory](https://github.com/caturseptian/laravel-indonesian-territory), yang juga memakai data Pos Indonesia: 72.312 dari 72.342 desa yang bisa dibandingkan punya kode pos sama.
 
 ## Keterbatasan
 
-- 509 entri BPS tidak punya kode Kemendagri, umumnya desa persiapan dan unit transmigrasi.
-- Desa tanpa kode pos paling banyak ada di wilayah Papua dan Nusa Tenggara Timur.
+- Desa persiapan dan unit transmigrasi yang belum berkode Kemendagri tidak dimasukkan.
+- Sebagian nagari persiapan di Sumatera Barat berbagi kode Kemendagri dengan nagari induknya, jadi pakai `kode_bps` sebagai kunci unik.
+- Sepuluh desa di Kepulauan Banda menunjuk kecamatan `8103011` yang tidak ada di daftar BPS. Di sini dipasangkan ke Kec. Banda (`8103010`) sesuai kode Kemendagrinya.
 - Nama mengikuti ejaan BPS.
 
 ## Memperbarui data
